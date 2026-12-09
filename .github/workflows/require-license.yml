@@ -1,0 +1,19 @@
+name: require-license
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  license:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7          # checks out the TARGET repository
+      - name: LICENSE file must exist
+        run: |
+          if [ ! -f LICENSE ]; then
+            echo "::error file=LICENSE::Repository has no LICENSE file"
+            exit 1
+          fi
